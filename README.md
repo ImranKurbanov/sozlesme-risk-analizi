@@ -46,3 +46,57 @@ sozlesme-risk-analizi/
 │   └── script.js            # Backend bağlantısı ve dinamik sonuç oluşturma
 ├── .gitignore               # Önbellek ve hassas sözleşme dosyalarını (*.docx, *.pdf) hariç tutar
 └── README.md
+```
+
+---
+
+## Kurulum ve Çalıştırma
+
+### Ön Koşullar
+- Bilgisayarınızda **Python 3.9 veya üzeri** kurulu olmalıdır.
+
+### 1. Projeyi Bilgisayarınıza İndirin
+```bash
+git clone [https://github.com/ImranKurbanov/sozlesme-risk-analizi.git](https://github.com/ImranKurbanov/sozlesme-risk-analizi.git)
+cd sozlesme-risk-analizi
+```
+
+### 2. Gerekli Python Paketlerini Kurun
+```bash
+cd backend
+pip install -r requirements.txt
+```
+
+### 3. Backend (FastAPI) Sunucusunu Başlatın
+```bash
+python -m uvicorn main:app --reload
+```
+Terminalde `Application startup complete.` yazısını gördüğünüzde sunucu `http://127.0.0.1:8000` adresinde aktif olur. Etkileşimli API test ekranına `http://127.0.0.1:8000/docs` adresinden ulaşabilirsiniz. *(Arayüzü kullanırken bu terminali kapatmayın.)*
+
+### 4. Web Arayüzünü Açın
+Sunucu arka planda çalışırken `frontend/index.html` dosyasına çift tıklayarak tarayıcıda açın. Açılan ekrandan doğrudan `.docx` sözleşmesi yükleyebilir veya metin yapıştırarak analizi başlatabilirsiniz.
+
+---
+
+## API Uç Noktaları
+
+| Metod | Uç Nokta | Açıklama |
+| :--- | :--- | :--- |
+| `GET` | `/` | Sunucunun aktif olduğunu doğrular. |
+| `POST` | `/analyze` | JSON formatında gönderilen (`{"text": "..."}`) sözleşme metnini analiz eder. |
+| `POST` | `/analyze-file` | `multipart/form-data` ile yüklenen `.docx` dosyasını bellekten okuyup analiz eder. |
+
+---
+
+## Veri Gizliliği ve Hukuki Uyarı
+
+- **Veri Gizliliği (KVKK):** Gerçek veya örnek sözleşme belgeleri (`.docx`, `.pdf`, `.doc`) `.gitignore` kuralları ile versiyon kontrol sisteminin dışında tutulmuştur.
+- **Sorumluluk Reddi:** Bu yazılım kesin hukuki görüş, mütalaa veya avukatlık hizmeti üretmez. Sistem yalnızca önceden tanımlanmış risk göstergelerini işaretleyen bir **karar destek prototipidir**. Nihai hukuki değerlendirme mutlaka yetkili bir hukuk uzmanı tarafından yapılmalıdır.
+
+---
+
+## Geliştirme Ekibi
+
+- **Imran Kurbanov**
+- **Sadık Ahmet Kara**
+- **Umut Özyurt**
