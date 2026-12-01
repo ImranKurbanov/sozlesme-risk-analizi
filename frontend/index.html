@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hukuki Sözleşme Risk Analizi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Hukuki Sözleşme Risk Analizi</h1>
+        <p>Kural Tabanlı (RegEx) Otomatik Risk ve İhlal Karar Destek Sistemi</p>
+    </header>
+
+    <main class="container">
+        <section class="input-card">
+            <div class="upload-box">
+                <label for="fileInput">Word (.docx) Sözleşmesi Yükleyin:</label>
+                <div class="upload-controls">
+                    <input type="file" id="fileInput" accept=".docx">
+                    <button id="uploadBtn" class="btn-primary">Dosyayı Analiz Et</button>
+                </div>
+            </div>
+
+            <div class="divider"><span>VEYA METİN YAPIŞTIRIN</span></div>
+
+            <label for="contractText">Sözleşme Metnini Yapıştırın:</label>
+            <textarea id="contractText" rows="9" placeholder="İncelemek istediğiniz sözleşme maddelerini buraya yapıştırın..."></textarea>
+
+            <div class="button-group">
+                <button id="analyzeBtn" class="btn-primary">Metni Analiz Et</button>
+                <button id="sampleBtn" class="btn-secondary">Örnek Metin Doldur</button>
+                <button id="clearBtn" class="btn-outline">Temizle</button>
+            </div>
+            <p id="errorMsg" class="error-msg hidden"></p>
+        </section>
+
+        <section id="resultsSection" class="results-section hidden">
+            <div class="summary-bar">
+                <h2 id="resultsTitle">Analiz Sonuçları</h2>
+                <span id="riskCountBadge" class="count-badge">0 Risk Bulundu</span>
+            </div>
+
+            <div id="riskList" class="risk-list"></div>
+
+            <div class="disclaimer">
+                <strong>Hukuki Uyarı:</strong> Bu sistem kesin hukuki görüş veya mütalaa üretmez; yalnızca önceden tanımlanmış risk göstergelerini işaretler. Nihai değerlendirme mutlaka bir hukuk uzmanı tarafından yapılmalıdır.
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -218,3 +218,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Hassas / test sözleşme verileri (KVKK gereği repoya gitmemeli)
+*.docx
+*.pdf
+*.doc
+
+# Editör ve sistem dosyaları
+.vscode/
+.DS_Store
+Thumbs.db
